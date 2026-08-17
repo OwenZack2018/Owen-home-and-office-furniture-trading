@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Owen Home & Office Furniture Trading</title>
+<meta name="description" content="Quality, durable and affordable home and office furniture in Canbanua, Argao, Cebu.">
+<style>
+:root{--navy:#061b2b;--gold:#c99a36;--gold2:#e0b85c;--cream:#f6f2ea;--white:#fff;--ink:#14263a;--muted:#66717c;--line:#e6e0d6;--shadow:0 12px 35px rgba(6,27,43,.12)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--cream);color:var(--ink)}a{color:inherit}
+.top{background:var(--navy);color:#fff;font-size:13px;text-align:center;padding:8px 12px}
+header{position:sticky;top:0;z-index:50;background:rgba(6,27,43,.97);border-bottom:2px solid var(--gold)}
+.nav{max-width:1200px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{font-weight:900;letter-spacing:1px;font-size:19px}.logo span{color:var(--gold2)}
+nav{display:flex;gap:22px;align-items:center}nav a{color:#fff;text-decoration:none;font-weight:700;font-size:14px}nav a:hover{color:var(--gold2)}
+.cart-btn{border:1px solid var(--gold);background:transparent;color:#fff;border-radius:10px;padding:9px 13px;font-weight:800;cursor:pointer}
+.badge{display:inline-flex;min-width:22px;height:22px;align-items:center;justify-content:center;background:var(--gold);color:var(--navy);border-radius:50%;font-size:12px;margin-left:5px}
+.hero{max-width:1200px;margin:26px auto;padding:0 20px}.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:24px;align-items:center}
+.hero-copy{padding:20px 5px}.eyebrow{color:#8c661d;font-weight:900;letter-spacing:2px;text-transform:uppercase;font-size:13px}
+h1{font-size:clamp(38px,6vw,68px);line-height:.98;margin:12px 0;color:var(--navy)}.hero-copy p{font-size:18px;line-height:1.65;color:var(--muted);max-width:620px}
+.btn{display:inline-block;text-decoration:none;border:0;border-radius:10px;padding:13px 18px;font-weight:900;cursor:pointer}.btn-gold{background:var(--gold);color:var(--navy)}.btn-dark{background:var(--navy);color:#fff}.btn-light{background:#fff;border:1px solid var(--line);color:var(--navy)}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.hero-card{background:#fff;border-radius:22px;box-shadow:var(--shadow);overflow:hidden;border:1px solid var(--line)}.hero-card img{width:100%;display:block}
+section{max-width:1200px;margin:auto;padding:70px 20px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:25px}h2{font-size:36px;margin:0;color:var(--navy)}.sub{color:var(--muted);line-height:1.6;margin:8px 0 0}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}.filter{border:1px solid var(--line);background:#fff;padding:9px 13px;border-radius:999px;font-weight:800;cursor:pointer;color:var(--navy)}.filter.active,.filter:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.search{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;min-width:240px;outline:none}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.product{background:#fff;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 6px 20px rgba(6,27,43,.07);display:flex;flex-direction:column}
+.product-img{aspect-ratio:1/1;overflow:hidden;background:#eee}.product-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}.product:hover img{transform:scale(1.035)}
+.product-body{padding:15px;display:flex;flex-direction:column;flex:1}.cat{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#8c661d;font-weight:900}.product h3{margin:7px 0;font-size:19px}.product p{margin:0 0 15px;color:var(--muted);font-size:14px;line-height:1.45;flex:1}
+.product-actions{display:flex;gap:8px}.product-actions button{flex:1}
+.info{background:var(--navy);color:#fff;border-radius:24px;padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:30px}.info h2{color:var(--gold2)}.info p{line-height:1.7;color:#e7edf2}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}.trust div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center;font-weight:800}.trust b{display:block;color:var(--gold);font-size:25px;margin-bottom:5px}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.contact-box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow)}.contact-box h3{margin-top:0;color:var(--navy)}.contact-box p{line-height:1.7;color:var(--muted)}
+footer{background:var(--navy);color:#fff;padding:30px 20px;text-align:center;border-top:3px solid var(--gold)}footer strong{color:var(--gold2)}
+.drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.48);z-index:100;display:none}.drawer-backdrop.open{display:block}
+.drawer{position:absolute;right:0;top:0;height:100%;width:min(440px,94vw);background:var(--cream);padding:20px;overflow:auto;box-shadow:-12px 0 35px rgba(0,0,0,.2)}.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px}.close{border:0;background:none;font-size:28px;cursor:pointer}
+.cart-item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;display:grid;grid-template-columns:65px 1fr auto;gap:10px;align-items:center}.cart-item img{width:65px;height:65px;object-fit:cover;border-radius:8px}.qty{display:flex;gap:7px;align-items:center;margin-top:6px}.qty button{width:27px;height:27px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer}
+.total{font-size:18px;font-weight:900;border-top:1px solid var(--line);padding-top:14px;margin-top:14px}.note{font-size:12px;color:var(--muted);line-height:1.5}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.info{grid-template-columns:1fr}.trust{grid-template-columns:repeat(2,1fr)}nav{display:none}}
+@media(max-width:560px){.grid,.contact-grid{grid-template-columns:1fr}.trust{grid-template-columns:1fr 1fr}.section-head{display:block}.search{width:100%;margin-top:15px}h2{font-size:30px}.hero{margin-top:12px}}
+</style>
+</head>
+<body>
+<div class="top">📍 Canbanua, Argao, Cebu &nbsp; • &nbsp; 📞 09106078506 / 09269732353</div>
+<header><div class="nav">
+<div class="logo">OWEN <span>HOME & OFFICE</span></div>
+<nav><a href="#shop">Shop</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<button class="cart-btn" onclick="openCart()">🛒 Cart <span class="badge" id="cartCount">0</span></button>
+</div></header>
+
+<main>
+<section class="hero" id="home"><div class="hero-grid">
+<div class="hero-copy">
+<div class="eyebrow">Owen Home and Office Furniture Trading</div>
+<h1>Furniture built for comfort. Designed for productivity.</h1>
+<p>Quality office furniture that is durable, stylish and affordable. Browse our chairs, desks and storage solutions, then send us your inquiry.</p>
+<div class="hero-actions"><a class="btn btn-gold" href="#shop">Shop Furniture</a><a class="btn btn-dark" href="tel:09106078506">Call 09106078506</a></div>
+</div>
+<div class="hero-card"><img src="assets/poster.png" alt="Owen Home and Office Furniture Trading"></div>
+</div></section>
+
+<section id="shop">
+<div class="section-head"><div><h2>Shop Furniture</h2><p class="sub">Choose a category or search for a product. Prices are available by inquiry.</p></div><input class="search" id="search" placeholder="Search chairs, desks, cabinets..." oninput="renderProducts()"></div>
+<div class="filters" id="filters"></div><div class="grid" id="productGrid"></div>
+</section>
+
+<section id="about"><div class="info">
+<div><div class="eyebrow" style="color:#e0b85c">About Owen</div><h2>Quality furniture for every workspace.</h2><p>Owen Home and Office Furniture Trading serves customers in Canbanua, Argao, Cebu with practical furniture solutions for offices and workspaces.</p><p>We can use this store as your online catalog today, then add exact prices, stock levels, delivery details and payment options as your business grows.</p></div>
+<div><h2>Business credentials</h2><p>✔ DTI Registered<br>✔ BIR Registered<br>✔ PhilGEPS Registered<br>✔ Can issue Sales Invoice</p></div>
+</div>
+<div class="trust"><div><b>🛡️</b>DTI Registered</div><div><b>🚚</b>Delivery / Inquiry</div><div><b>🏅</b>PhilGEPS Registered</div><div><b>🧾</b>Sales Invoice</div></div></section>
+
+<section id="contact"><h2>Contact Owen</h2><p class="sub">Message or call us for prices, availability and quotations.</p>
+<div class="contact-grid" style="margin-top:24px">
+<div class="contact-box"><h3>📞 Call / Inquiry</h3><p>09106078506<br>09269732353</p><a class="btn btn-gold" href="tel:09106078506">Call Now</a></div>
+<div class="contact-box"><h3>📍 Visit / Location</h3><p>Canbanua, Argao, Cebu</p></div>
+<div class="contact-box"><h3>📘 Facebook</h3><p>Owen Home and Office Furniture Trading<br>Cheche Albeos / Stephen Nicolas</p><a class="btn btn-dark" href="https://www.facebook.com/share/1GP971SwE1/" target="_blank" rel="noopener">Visit our Facebook Page</a></div>
+<div class="contact-box"><h3>🛒 How ordering works</h3><p>Add products to the cart, review your inquiry list, then send the selected items to Owen for a quotation. No prices are invented on this demo.</p><button class="btn btn-dark" onclick="openCart()">Open Cart</button></div>
+</div></section>
+</main>
+
+<footer><strong>OWEN HOME AND OFFICE FURNITURE TRADING</strong><br>Canbanua, Argao, Cebu<br><span style="font-size:13px">Comfort and style for every space.</span></footer>
+
+<div class="drawer-backdrop" id="backdrop" onclick="closeCart(event)"><div class="drawer" onclick="event.stopPropagation()">
+<div class="drawer-head"><h2 style="font-size:25px">Your Inquiry Cart</h2><button class="close" onclick="closeCart()">×</button></div>
+<div id="cartItems"></div><div class="total">Items: <span id="cartTotal">0</span></div>
+<p class="note">This demo cart is an inquiry cart. Product prices are not shown because exact prices were not supplied.</p>
+<button class="btn btn-gold" style="width:100%;margin-top:8px" onclick="sendInquiry()">📞 Send Inquiry by SMS</button>
+<a class="btn btn-dark" style="width:100%;text-align:center;margin-top:8px" href="tel:09106078506">Call Owen</a>
+</div></div>
+
+<script>
+const products = [{"id": "p1", "name": "Mesh Office Chair", "category": "Office Chairs", "description": "Mesh back, ergonomic-style office chair", "image": "assets/mesh-office-chair.jpg"}, {"id": "p2", "name": "Executive Chair", "category": "Office Chairs", "description": "High-back executive office chair", "image": "assets/executive-chair.jpg"}, {"id": "p3", "name": "Visitor Chair", "category": "Office Chairs", "description": "Comfortable visitor / meeting chair", "image": "assets/visitor-chair.jpg"}, {"id": "p4", "name": "Task Chair", "category": "Office Chairs", "description": "Practical swivel task chair", "image": "assets/task-chair.jpg"}, {"id": "p5", "name": "Office Desk", "category": "Office Tables & Desks", "description": "Clean, practical office desk", "image": "assets/office-desk.jpg"}, {"id": "p6", "name": "Executive Desk", "category": "Office Tables & Desks", "description": "Executive desk with storage", "image": "assets/executive-desk.jpg"}, {"id": "p7", "name": "Workstation Desk", "category": "Office Tables & Desks", "description": "Workstation desk with drawers", "image": "assets/workstation-desk.jpg"}, {"id": "p8", "name": "Conference Table", "category": "Office Tables & Desks", "description": "Conference table for meetings", "image": "assets/conference-table.jpg"}, {"id": "p9", "name": "Filing Cabinet", "category": "Storage", "description": "Multi-drawer filing cabinet", "image": "assets/filing-cabinet.jpg"}, {"id": "p10", "name": "Bookshelf", "category": "Storage", "description": "Office bookshelf / display cabinet", "image": "assets/bookshelf.jpg"}, {"id": "p11", "name": "Storage Cabinet", "category": "Storage", "description": "Tall office storage cabinet", "image": "assets/storage-cabinet.jpg"}, {"id": "p12", "name": "Mobile Pedestal", "category": "Storage", "description": "Mobile pedestal drawer unit", "image": "assets/mobile-pedestal.jpg"}];
+const cats = ["All", ...new Set(products.map(p=>p.category))];
+let selected = "All";
+let cart = JSON.parse(localStorage.getItem("owenCart") || "[]");
+
+function init(){
+document.getElementById("filters").innerHTML=cats.map(c=>`<button class="filter ${c===selected?"active":""}" onclick="setCat('${c.replaceAll("'","\\'")}')">${c}</button>`).join("");
+renderProducts();updateCart();
+}
+function setCat(c){selected=c;init()}
+function renderProducts(){
+const q=document.getElementById("search").value.toLowerCase();
+const list=products.filter(p=>(selected==="All"||p.category===selected)&&(p.name+" "+p.category+" "+p.description).toLowerCase().includes(q));
+document.getElementById("productGrid").innerHTML=list.map(p=>`
+<article class="product"><div class="product-img"><img src="${p.image}" alt="${p.name}" loading="lazy"></div>
+<div class="product-body"><div class="cat">${p.category}</div><h3>${p.name}</h3><p>${p.description}</p>
+<div class="product-actions"><button class="btn btn-light" onclick="addToCart('${p.id}')">Add to Cart</button><button class="btn btn-gold" onclick="quickInquiry('${p.id}')">Inquire</button></div></div></article>`).join("")||"<p>No products found.</p>";
+}
+function addToCart(id){const item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({id,qty:1});save();updateCart();openCart()}
+function quickInquiry(id){cart=[{id,qty:1}];save();updateCart();openCart()}
+function save(){localStorage.setItem("owenCart",JSON.stringify(cart))}
+function updateCart(){
+document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);
+const box=document.getElementById("cartItems");
+box.innerHTML=cart.length?cart.map(x=>{const p=products.find(p=>p.id===x.id);return `<div class="cart-item"><img src="${p.image}" alt=""><div><b>${p.name}</b><div class="qty"><button onclick="changeQty('${p.id}',-1)">−</button><span>${x.qty}</span><button onclick="changeQty('${p.id}',1)">+</button></div></div><button class="close" style="font-size:20px" onclick="removeItem('${p.id}')">×</button></div>`}).join(""):"<p>Your inquiry cart is empty.</p>";
+document.getElementById("cartTotal").textContent=cart.reduce((s,x)=>s+x.qty,0);
+}
+function changeQty(id,n){const x=cart.find(x=>x.id===id);x.qty+=n;if(x.qty<=0)cart=cart.filter(x=>x.id!==id);save();updateCart()}
+function removeItem(id){cart=cart.filter(x=>x.id!==id);save();updateCart()}
+function openCart(){document.getElementById("backdrop").classList.add("open")}
+function closeCart(e){if(!e||e.target===document.getElementById("backdrop"))document.getElementById("backdrop").classList.remove("open")}
+function sendInquiry(){
+if(!cart.length){alert("Your inquiry cart is empty.");return}
+const lines=cart.map(x=>{const p=products.find(p=>p.id===x.id);return `${x.qty} x ${p.name}`}).join(", ");
+const text=`Hello Owen Home and Office Furniture Trading! I would like to inquire about: ${lines}. Please send me the price and availability. Thank you.`;
+window.location.href="sms:09106078506?body="+encodeURIComponent(text);
+}
+init();
+</script>
+</body>
+</html>
